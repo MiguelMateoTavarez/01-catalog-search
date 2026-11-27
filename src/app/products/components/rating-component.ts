@@ -5,18 +5,42 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
-      class="rating rating-lg rating-half"
+      class="inline-flex items-center gap-0.5"
       role="img"
       [attr.aria-label]="'Rating: ' + roundedValue() + ' out of 5 stars'"
     >
-      @for (step of halfSteps; track step; let isOdd = $odd) {
-        <div
-          class="mask mask-star-2 bg-amber-400"
-          [class.mask-half-1]="!isOdd"
-          [class.mask-half-2]="isOdd"
-          [attr.aria-label]="step + ' star'"
-          [attr.aria-current]="step === roundedValue() ? 'true' : null"
-        ></div>
+      @for (star of stars; track star) {
+        <span class="relative inline-block size-5">
+          <svg
+            class="size-5 text-muted-foreground/30"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          @if (roundedValue() >= star) {
+            <svg
+              class="absolute inset-0 size-5 text-amber-400"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          } @else if (roundedValue() === star - 0.5) {
+            <span class="absolute inset-y-0 left-0 w-1/2 overflow-hidden">
+              <svg
+                class="size-5 text-amber-400"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+            </span>
+          }
+        </span>
       }
     </div>
   `,
@@ -24,7 +48,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 export class RatingComponent {
   readonly value = input<number>(0);
 
-  protected readonly halfSteps = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
+  protected readonly stars = [1, 2, 3, 4, 5];
 
   protected readonly roundedValue = computed(() => {
     const clamped = Math.min(5, Math.max(0, this.value() || 0));
