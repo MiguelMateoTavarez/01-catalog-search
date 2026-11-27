@@ -1,16 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
-import { FormField } from '@angular/forms/signals';
-import { CatalogSearchStore } from './catalog-search-store';
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [CurrencyPipe, FormField],
-  providers: [CatalogSearchStore],
+  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  template: `<router-outlet/>`
 })
 export class App {
   protected readonly title = signal('catalog-search');
-  protected readonly store = inject(CatalogSearchStore);
 }
