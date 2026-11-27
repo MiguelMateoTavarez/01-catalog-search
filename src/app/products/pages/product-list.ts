@@ -1,12 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { CatalogSearchStore } from '../stores/catalog-search-store';
 import { FormField } from '@angular/forms/signals';
-import { CurrencyPipe, JsonPipe } from '@angular/common';
 import { CardComponent } from '../components/card-component';
 
 @Component({
   selector: 'app-product-list',
-  imports: [FormField, CurrencyPipe, CardComponent],
+  imports: [FormField, CardComponent],
   template: `
     <input type="search" [formField]="store.filterForm.search" placeholder="Buscar..." />
 
