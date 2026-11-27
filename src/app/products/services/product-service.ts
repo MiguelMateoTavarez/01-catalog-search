@@ -16,7 +16,7 @@ export class ProductService {
         q: query.q,
         limit: query.limit,
         skip: query.skip,
-        select: 'title,price,rating',
+        select: 'title,description,price,rating,images',
       },
       timeout: 5000,
     });
